@@ -22,16 +22,48 @@ export default function ProductSnapshots() {
 
         {/* Professional Categories Icons */}
         <div className="mb-12 md:mb-16">
-          <Card className="p-6 md:p-8 overflow-hidden">
-            <h3 className="text-xl md:text-2xl font-bold text-foreground mb-4 text-center">
-              140+ Professional Categories Available
-            </h3>
-            <img 
-              src={profesionalIcons} 
-              alt="Professional Categories - Doctors, Lawyers, Businessmen, Teachers & More" 
-              className="w-full h-auto"
-            />
-          </Card>
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
+            <div className="space-y-6">
+              <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground">
+                140+ Professional{" "}
+                <span className="text-primary">Categories Available</span>
+              </h3>
+              <p className="text-base md:text-lg text-muted-foreground">
+                Access verified contacts across every major professional category in India
+              </p>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="bg-card p-4 rounded-lg border border-card-border hover-elevate">
+                  <div className="text-xl font-bold text-primary mb-1">Medical</div>
+                  <p className="text-sm text-muted-foreground">Doctors, Hospitals, Clinics</p>
+                </div>
+                <div className="bg-card p-4 rounded-lg border border-card-border hover-elevate">
+                  <div className="text-xl font-bold text-primary mb-1">Legal</div>
+                  <p className="text-sm text-muted-foreground">Lawyers, Advocates, Judges</p>
+                </div>
+                <div className="bg-card p-4 rounded-lg border border-card-border hover-elevate">
+                  <div className="text-xl font-bold text-primary mb-1">Business</div>
+                  <p className="text-sm text-muted-foreground">CEOs, CFOs, Entrepreneurs</p>
+                </div>
+                <div className="bg-card p-4 rounded-lg border border-card-border hover-elevate">
+                  <div className="text-xl font-bold text-primary mb-1">Education</div>
+                  <p className="text-sm text-muted-foreground">Teachers, Professors, Institutes</p>
+                </div>
+              </div>
+              <button 
+                className="bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover-elevate active-elevate-2 transition-all shadow-lg inline-flex items-center gap-2"
+                data-testid="button-view-categories"
+              >
+                View All Categories →
+              </button>
+            </div>
+            <div className="relative">
+              <img 
+                src={profesionalIcons} 
+                alt="Professional Categories - Doctors, Lawyers, Businessmen, Teachers & More" 
+                className="w-full max-w-md mx-auto h-auto rounded-lg"
+              />
+            </div>
+          </div>
         </div>
 
         {/* Two Column Layout */}
@@ -61,36 +93,62 @@ export default function ProductSnapshots() {
           </Card>
         </div>
 
-        {/* India Network Map - Full Width */}
+        {/* India Network Map - Parallax Section */}
         <div className="mb-12 md:mb-16">
-          <Card className="p-6 md:p-8 bg-gradient-to-br from-card to-muted/50">
-            <h3 className="text-xl md:text-2xl font-bold text-foreground mb-4 text-center">
-              Complete India Coverage - Every State, Every District
-            </h3>
-            <img 
-              src={indiaNetworkMap} 
-              alt="Pan India Network Coverage Map" 
-              className="w-full h-auto rounded-lg"
-            />
-            <div className="mt-4 md:mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 text-center">
-              <div className="bg-background p-3 md:p-4 rounded-lg">
-                <div className="text-2xl md:text-3xl font-bold text-primary">28+</div>
-                <div className="text-xs md:text-sm text-muted-foreground">States</div>
-              </div>
-              <div className="bg-background p-3 md:p-4 rounded-lg">
-                <div className="text-2xl md:text-3xl font-bold text-primary">700+</div>
-                <div className="text-xs md:text-sm text-muted-foreground">Districts</div>
-              </div>
-              <div className="bg-background p-3 md:p-4 rounded-lg">
-                <div className="text-2xl md:text-3xl font-bold text-primary">140+</div>
-                <div className="text-xs md:text-sm text-muted-foreground">Categories</div>
-              </div>
-              <div className="bg-background p-3 md:p-4 rounded-lg">
-                <div className="text-2xl md:text-3xl font-bold text-primary">110Cr+</div>
-                <div className="text-xs md:text-sm text-muted-foreground">Records</div>
+          <div className="relative overflow-hidden rounded-2xl" style={{ minHeight: '500px' }}>
+            {/* Parallax Background */}
+            <div 
+              className="absolute inset-0 bg-gradient-to-br from-gray-900 to-gray-800"
+              style={{
+                backgroundImage: `url(${indiaNetworkMap})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                backgroundAttachment: 'fixed'
+              }}
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-black/70 to-black/50" />
+            </div>
+            
+            {/* Content Overlay */}
+            <div className="relative z-10 p-6 md:p-12 text-white">
+              <div className="max-w-4xl mx-auto text-center space-y-6">
+                <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold">
+                  Complete India Coverage - Every State, Every District
+                </h3>
+                <p className="text-base md:text-lg text-gray-200">
+                  Nationwide reach with verified data from Kashmir to Kanyakumari
+                </p>
+                
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+                  <div className="bg-white/10 backdrop-blur-md p-4 rounded-lg border border-white/20">
+                    <div className="text-3xl md:text-4xl font-bold text-primary">28+</div>
+                    <div className="text-sm text-gray-200">States</div>
+                  </div>
+                  <div className="bg-white/10 backdrop-blur-md p-4 rounded-lg border border-white/20">
+                    <div className="text-3xl md:text-4xl font-bold text-primary">700+</div>
+                    <div className="text-sm text-gray-200">Districts</div>
+                  </div>
+                  <div className="bg-white/10 backdrop-blur-md p-4 rounded-lg border border-white/20">
+                    <div className="text-3xl md:text-4xl font-bold text-primary">140+</div>
+                    <div className="text-sm text-gray-200">Categories</div>
+                  </div>
+                  <div className="bg-white/10 backdrop-blur-md p-4 rounded-lg border border-white/20">
+                    <div className="text-3xl md:text-4xl font-bold text-primary">110Cr+</div>
+                    <div className="text-sm text-gray-200">Records</div>
+                  </div>
+                </div>
+
+                <div className="pt-6">
+                  <button 
+                    className="bg-primary text-primary-foreground px-8 py-4 rounded-lg font-bold text-lg hover-elevate active-elevate-2 transition-all shadow-xl inline-flex items-center gap-2"
+                    data-testid="button-get-database-coverage"
+                  >
+                    🚀 Get Complete Database Now
+                  </button>
+                </div>
               </div>
             </div>
-          </Card>
+          </div>
         </div>
 
         {/* Excel Previews */}
