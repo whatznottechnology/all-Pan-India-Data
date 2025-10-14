@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Check, Shield, Download, HeadphonesIcon } from "lucide-react";
-import boxImage from "@assets/20251015_0324_India Database Box Mockup_simple_compose_01k7jbdfvwe0qtx9szt3e3dhsw_1760480945204.png";
+import boxImage from "@assets/Generated Image October 15, 2025 - 3_28AM_1760481831662.png";
 
 export default function PricingSection() {
   return (

@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { Database, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import whatznot from "@assets/whatznotlogo_1760482083838.png";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,17 +15,15 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-card/95 backdrop-blur-md border-b border-card-border">
+    <nav className="sticky top-0 z-50 w-full bg-card/95 backdrop-blur-md border-b border-card-border shadow-sm">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="flex items-center gap-2 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-              <Database className="w-6 h-6 text-primary-foreground" />
-            </div>
-            <div>
+          <div className="flex items-center gap-3 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+            <img src={whatznot} alt="Whatznot" className="w-10 h-10" />
+            <div className="hidden sm:block">
               <div className="font-bold text-foreground">All India Database</div>
-              <div className="text-xs text-muted-foreground">PAN India Coverage</div>
+              <div className="text-xs text-muted-foreground">by Whatznot</div>
             </div>
           </div>
 

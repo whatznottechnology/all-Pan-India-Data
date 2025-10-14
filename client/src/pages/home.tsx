@@ -1,6 +1,8 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import CategoriesSection from "@/components/CategoriesSection";
+import VideoSection from "@/components/VideoSection";
+import ProductSnapshots from "@/components/ProductSnapshots";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import DataVisualization from "@/components/DataVisualization";
 import BenefitsSection from "@/components/BenefitsSection";
@@ -16,6 +18,8 @@ export default function Home() {
       <Navbar />
       <HeroSection />
       <CategoriesSection />
+      <VideoSection />
+      <ProductSnapshots />
       <HowItWorksSection />
       <DataVisualization />
       <BenefitsSection />
