@@ -47,14 +47,18 @@ const benefits = [
 
 export default function CategoriesSection() {
   return (
-    <section className="w-full py-16 md:py-24 bg-background">
+    <section id="features" className="w-full py-16 md:py-24 bg-muted/30">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="text-center mb-12">
+          <div className="inline-block mb-4">
+            <span className="text-primary text-sm font-semibold bg-primary/10 px-4 py-2 rounded-full">✨ 140+ CATEGORIES</span>
+          </div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Why Choose Our All India Database?
+            Every Business You Need, 
+            <span className="text-primary"> In One Place! 📦</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            Access over 140+ categories of verified business and consumer data across India
+            From lawyers to CEOs, car owners to real estate agents – we've got everyone covered! 🎯
           </p>
         </div>
         

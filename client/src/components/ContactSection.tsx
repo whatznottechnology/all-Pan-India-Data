@@ -4,14 +4,18 @@ import { Mail, Phone, MessageCircle } from "lucide-react";
 
 export default function ContactSection() {
   return (
-    <section className="w-full py-16 md:py-24 bg-background">
+    <section className="w-full py-16 md:py-24 bg-muted/30">
       <div className="container mx-auto px-4 max-w-4xl">
         <div className="text-center mb-12">
+          <div className="inline-block mb-4">
+            <span className="text-primary text-sm font-semibold bg-primary/10 px-4 py-2 rounded-full">💬 24/7 SUPPORT</span>
+          </div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Need Help? Contact Us!
+            We're Here to{" "}
+            <span className="text-primary">Help You! 🤝</span>
           </h2>
           <p className="text-lg text-muted-foreground">
-            Our support team is here to assist you 24/7
+            Our friendly support team is ready to assist you anytime! 💙
           </p>
         </div>
         

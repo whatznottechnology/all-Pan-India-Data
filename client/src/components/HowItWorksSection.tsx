@@ -22,14 +22,18 @@ const steps = [
 
 export default function HowItWorksSection() {
   return (
-    <section className="w-full py-16 md:py-24 bg-muted/30">
+    <section id="how-it-works" className="w-full py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="text-center mb-12">
+          <div className="inline-block mb-4">
+            <span className="text-primary text-sm font-semibold bg-primary/10 px-4 py-2 rounded-full">⚡ SUPER FAST</span>
+          </div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Your Experience & Instant Access
+            Get Your Database in{" "}
+            <span className="text-primary">3 Easy Steps! 🎯</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Get started in just 3 simple steps
+            No waiting, no hassle – just instant access to power-packed data! ⚡
           </p>
         </div>
         

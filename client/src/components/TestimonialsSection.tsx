@@ -50,14 +50,18 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   return (
-    <section className="w-full py-16 md:py-24 bg-background">
+    <section id="testimonials" className="w-full py-16 md:py-24 bg-muted/30">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="text-center mb-12">
+          <div className="inline-block mb-4">
+            <span className="text-primary text-sm font-semibold bg-primary/10 px-4 py-2 rounded-full">⭐ 5-STAR REVIEWS</span>
+          </div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            What Our Customers Say
+            Our Happy Customers{" "}
+            <span className="text-primary">Love Us! 💙</span>
           </h2>
           <p className="text-lg text-muted-foreground">
-            Join thousands of satisfied customers growing their business
+            Join 10,000+ businesses already growing with our database! 🎉
           </p>
         </div>
         
