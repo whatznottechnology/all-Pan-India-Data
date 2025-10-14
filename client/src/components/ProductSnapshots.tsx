@@ -5,8 +5,25 @@ import indiaNetworkMap from "@assets/Generated Image October 15, 2025 - 3_32AM_1
 import excelPreview1 from "@assets/Generated Image October 15, 2025 - 3_29AM_1760481831662.png";
 import excelPreview2 from "@assets/Generated Image October 15, 2025 - 3_28AM_1760481831662.png";
 import { Card } from "@/components/ui/card";
+import { useEffect, useRef, useState } from "react";
 
 export default function ProductSnapshots() {
+  const parallaxRef = useRef<HTMLDivElement>(null);
+  const [offsetY, setOffsetY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (parallaxRef.current) {
+        const rect = parallaxRef.current.getBoundingClientRect();
+        const scrollProgress = -rect.top / (rect.height + window.innerHeight);
+        setOffsetY(scrollProgress * 300); // Adjust speed by changing multiplier
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
     <section className="w-full py-12 md:py-20 bg-gradient-to-b from-background to-muted/30">
       <div className="container mx-auto px-4 max-w-7xl">
@@ -18,163 +35,131 @@ export default function ProductSnapshots() {
             Sneak Peek Into Your{" "}
             <span className="text-primary">Database Treasure!</span>
           </h2>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+            See exactly what you'll get! Clean, organized, and ready-to-use data that will transform your business outreach. 🎯
+          </p>
         </div>
 
-        {/* Professional Categories Icons */}
-        <div className="mb-12 md:mb-16">
-          <div className="grid lg:grid-cols-2 gap-8 items-center">
-            <div className="space-y-6">
-              <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground">
-                140+ Professional{" "}
-                <span className="text-primary">Categories Available</span>
-              </h3>
-              <p className="text-base md:text-lg text-muted-foreground">
-                Access verified contacts across every major professional category in India
-              </p>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="bg-card p-4 rounded-lg border border-card-border hover-elevate">
-                  <div className="text-xl font-bold text-primary mb-1">Medical</div>
-                  <p className="text-sm text-muted-foreground">Doctors, Hospitals, Clinics</p>
-                </div>
-                <div className="bg-card p-4 rounded-lg border border-card-border hover-elevate">
-                  <div className="text-xl font-bold text-primary mb-1">Legal</div>
-                  <p className="text-sm text-muted-foreground">Lawyers, Advocates, Judges</p>
-                </div>
-                <div className="bg-card p-4 rounded-lg border border-card-border hover-elevate">
-                  <div className="text-xl font-bold text-primary mb-1">Business</div>
-                  <p className="text-sm text-muted-foreground">CEOs, CFOs, Entrepreneurs</p>
-                </div>
-                <div className="bg-card p-4 rounded-lg border border-card-border hover-elevate">
-                  <div className="text-xl font-bold text-primary mb-1">Education</div>
-                  <p className="text-sm text-muted-foreground">Teachers, Professors, Institutes</p>
-                </div>
-              </div>
-              <button 
-                className="bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover-elevate active-elevate-2 transition-all shadow-lg inline-flex items-center gap-2"
-                data-testid="button-view-categories"
-              >
-                View All Categories →
-              </button>
-            </div>
-            <div className="relative">
-              <img 
-                src={profesionalIcons} 
-                alt="Professional Categories - Doctors, Lawyers, Businessmen, Teachers & More" 
-                className="w-full max-w-md mx-auto h-auto rounded-lg"
-              />
-            </div>
-          </div>
-        </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          {/* Professional Icons */}
+          <Card className="p-6 hover:shadow-lg transition-shadow">
+            <img 
+              src={profesionalIcons} 
+              alt="Professional Icons" 
+              className="w-full aspect-video object-cover rounded-lg mb-4"
+            />
+            <h3 className="text-lg font-semibold mb-2">Professional Categories</h3>
+            <p className="text-sm text-muted-foreground">Visual representations of different professional categories</p>
+          </Card>
 
-        {/* Two Column Layout */}
-        <div className="grid md:grid-cols-2 gap-6 md:gap-8 mb-12 md:mb-16">
-          <Card className="p-4 md:p-6 hover-elevate transition-all">
+          {/* Marketing Visualization */}
+          <Card className="p-6 hover:shadow-lg transition-shadow">
             <img 
               src={marketingViz} 
-              alt="Marketing Analytics & Data Visualization" 
-              className="w-full h-auto rounded-lg mb-4"
+              alt="Marketing Visualization" 
+              className="w-full aspect-video object-cover rounded-lg mb-4"
             />
-            <h4 className="text-lg md:text-xl font-bold text-foreground mb-2">Marketing Intelligence</h4>
-            <p className="text-sm md:text-base text-muted-foreground">
-              Powerful data visualization for targeted marketing campaigns
-            </p>
+            <h3 className="text-lg font-semibold mb-2">Marketing Analytics</h3>
+            <p className="text-sm text-muted-foreground">Charts and graphs showing market penetration data</p>
           </Card>
 
-          <Card className="p-4 md:p-6 hover-elevate transition-all">
+          {/* Growth Chart */}
+          <Card className="p-6 hover:shadow-lg transition-shadow">
             <img 
               src={growthChart} 
-              alt="Business Growth Analytics" 
-              className="w-full h-auto rounded-lg mb-4"
+              alt="Growth Chart" 
+              className="w-full aspect-video object-cover rounded-lg mb-4"
             />
-            <h4 className="text-lg md:text-xl font-bold text-foreground mb-2">Track Your Growth</h4>
-            <p className="text-sm md:text-base text-muted-foreground">
-              Monitor ROI and business expansion with verified data
-            </p>
+            <h3 className="text-lg font-semibold mb-2">Growth Analytics</h3>
+            <p className="text-sm text-muted-foreground">Visual representation of business growth potential</p>
           </Card>
         </div>
 
-        {/* India Network Map - Parallax Section */}
-        <div className="mb-12 md:mb-16">
-          <div className="relative overflow-hidden rounded-2xl" style={{ minHeight: '500px' }}>
-            {/* Parallax Background */}
-            <div 
-              className="absolute inset-0 bg-gradient-to-br from-gray-900 to-gray-800"
-              style={{
-                backgroundImage: `url(${indiaNetworkMap})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                backgroundAttachment: 'fixed'
-              }}
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-black/70 to-black/50" />
-            </div>
+        {/* India Network Map Section with Parallax */}
+        <div 
+          ref={parallaxRef}
+          className="relative mb-12 overflow-hidden rounded-2xl min-h-[600px] md:min-h-[700px]"
+        >
+          {/* Parallax Background - moves slower on scroll */}
+          <div 
+            className="absolute inset-0 w-full h-full"
+            style={{
+              backgroundImage: `url(${indiaNetworkMap})`,
+              backgroundPosition: 'center',
+              backgroundSize: 'cover',
+              backgroundRepeat: 'no-repeat',
+              transform: `translateY(${offsetY}px)`,
+              transition: 'transform 0.1s ease-out',
+              willChange: 'transform',
+            }}
+          />
+          
+          {/* Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70" />
+          
+          {/* Content - scrolls normally */}
+          <div className="relative z-10 p-8 md:p-12 lg:p-16 text-center flex flex-col justify-center min-h-[600px] md:min-h-[700px]">
+            <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-white drop-shadow-2xl animate-in fade-in duration-700">
+              🗺️ Complete Pan-India Coverage
+            </h3>
+            <p className="text-lg md:text-xl lg:text-2xl text-white/95 mb-12 max-w-4xl mx-auto drop-shadow-lg animate-in fade-in duration-700 delay-200">
+              From bustling metros to remote villages - access verified contacts from every corner of India! 
+            </p>
             
-            {/* Content Overlay */}
-            <div className="relative z-10 p-6 md:p-12 text-white">
-              <div className="max-w-4xl mx-auto text-center space-y-6">
-                <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold">
-                  Complete India Coverage - Every State, Every District
-                </h3>
-                <p className="text-base md:text-lg text-gray-200">
-                  Nationwide reach with verified data from Kashmir to Kanyakumari
-                </p>
-                
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
-                  <div className="bg-white/10 backdrop-blur-md p-4 rounded-lg border border-white/20">
-                    <div className="text-3xl md:text-4xl font-bold text-primary">28+</div>
-                    <div className="text-sm text-gray-200">States</div>
-                  </div>
-                  <div className="bg-white/10 backdrop-blur-md p-4 rounded-lg border border-white/20">
-                    <div className="text-3xl md:text-4xl font-bold text-primary">700+</div>
-                    <div className="text-sm text-gray-200">Districts</div>
-                  </div>
-                  <div className="bg-white/10 backdrop-blur-md p-4 rounded-lg border border-white/20">
-                    <div className="text-3xl md:text-4xl font-bold text-primary">140+</div>
-                    <div className="text-sm text-gray-200">Categories</div>
-                  </div>
-                  <div className="bg-white/10 backdrop-blur-md p-4 rounded-lg border border-white/20">
-                    <div className="text-3xl md:text-4xl font-bold text-primary">110Cr+</div>
-                    <div className="text-sm text-gray-200">Records</div>
-                  </div>
-                </div>
-
-                <div className="pt-6">
-                  <button 
-                    className="bg-primary text-primary-foreground px-8 py-4 rounded-lg font-bold text-lg hover-elevate active-elevate-2 transition-all shadow-xl inline-flex items-center gap-2"
-                    data-testid="button-get-database-coverage"
-                  >
-                    🚀 Get Complete Database Now
-                  </button>
-                </div>
+            {/* Stats Grid */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-5xl mx-auto">
+              <div className="bg-white/15 backdrop-blur-lg p-6 md:p-8 rounded-2xl border border-white/30 shadow-2xl hover:bg-white/25 hover:scale-105 transition-all duration-300">
+                <div className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2 drop-shadow-lg">28+</div>
+                <div className="text-sm md:text-base text-white/90 font-medium">States</div>
+              </div>
+              <div className="bg-white/15 backdrop-blur-lg p-6 md:p-8 rounded-2xl border border-white/30 shadow-2xl hover:bg-white/25 hover:scale-105 transition-all duration-300">
+                <div className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2 drop-shadow-lg">8+</div>
+                <div className="text-sm md:text-base text-white/90 font-medium">Union Territories</div>
+              </div>
+              <div className="bg-white/15 backdrop-blur-lg p-6 md:p-8 rounded-2xl border border-white/30 shadow-2xl hover:bg-white/25 hover:scale-105 transition-all duration-300">
+                <div className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2 drop-shadow-lg">700+</div>
+                <div className="text-sm md:text-base text-white/90 font-medium">Districts</div>
+              </div>
+              <div className="bg-white/15 backdrop-blur-lg p-6 md:p-8 rounded-2xl border border-white/30 shadow-2xl hover:bg-white/25 hover:scale-105 transition-all duration-300">
+                <div className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2 drop-shadow-lg">110Cr+</div>
+                <div className="text-sm md:text-base text-white/90 font-medium">Records</div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Excel Previews */}
-        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
-          <Card className="p-4 md:p-6 hover-elevate transition-all">
+        {/* Excel Preview Section */}
+        <div className="grid md:grid-cols-2 gap-8">
+          <Card className="p-6">
             <img 
               src={excelPreview1} 
               alt="Excel Database Format Preview" 
-              className="w-full h-auto rounded-lg mb-4"
+              className="w-full aspect-video object-cover rounded-lg mb-4"
             />
-            <h4 className="text-lg md:text-xl font-bold text-foreground mb-2">Ready-to-Use Excel Format</h4>
-            <p className="text-sm md:text-base text-muted-foreground">
-              Clean, organized data in Excel - import directly to your CRM
-            </p>
+            <h3 className="text-xl font-semibold mb-2">📊 Excel Preview 1</h3>
+            <p className="text-muted-foreground mb-4">Clean, organized data with proper headers and formatting</p>
+            <ul className="space-y-2 text-sm">
+              <li>• Contact Numbers</li>
+              <li>• Company Names</li>
+              <li>• Geographic Locations</li>
+              <li>• Industry Categories</li>
+            </ul>
           </Card>
 
-          <Card className="p-4 md:p-6 hover-elevate transition-all">
+          <Card className="p-6">
             <img 
               src={excelPreview2} 
-              alt="Categorized Database Preview" 
-              className="w-full h-auto rounded-lg mb-4"
+              alt="Excel Database Categories Preview" 
+              className="w-full aspect-video object-cover rounded-lg mb-4"
             />
-            <h4 className="text-lg md:text-xl font-bold text-foreground mb-2">Perfectly Categorized</h4>
-            <p className="text-sm md:text-base text-muted-foreground">
-              Every record sorted by category, state, and business type
-            </p>
+            <h3 className="text-xl font-semibold mb-2">📊 Excel Preview 2</h3>
+            <p className="text-muted-foreground mb-4">Categorized and segmented for easy filtering</p>
+            <ul className="space-y-2 text-sm">
+              <li>• Professional Categories</li>
+              <li>• Business Types</li>
+              <li>• Contact Details</li>
+              <li>• Verification Status</li>
+            </ul>
           </Card>
         </div>
       </div>

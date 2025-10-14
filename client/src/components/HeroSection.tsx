@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle, Sparkles } from "lucide-react";
 import CountdownTimer from "./CountdownTimer";
-import heroImage from "@assets/20251015_0343_India Database Hero Banner_simple_compose_01k7jcfbrrfx8rk51eq1dczkwj_1760481831658.png";
+import heroImage from "@assets/20251015_0457_Digital Database Packaging_remix_01k7jgq3xxfwqr5jkfngstpr9h.png";
 
 export default function HeroSection() {
   return (
-    <section className="relative w-full bg-gradient-to-br from-primary/5 via-background to-accent/5 py-12 md:py-20 lg:py-28 overflow-hidden">
+    <section className="relative w-full bg-gradient-to-br from-primary/5 via-background to-accent/5 pt-4 pb-12 md:pt-6 md:pb-20 lg:pt-8 lg:pb-28 overflow-hidden">
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl animate-pulse" />
