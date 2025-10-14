@@ -14,7 +14,7 @@ export default function HeroSection() {
 
       <div className="container mx-auto px-4 max-w-7xl relative z-10">
         {/* Countdown Timer */}
-        <div className="flex justify-center mb-8 animate-in fade-in duration-700">
+        <div className="flex justify-center mb-4 md:mb-6 animate-in fade-in duration-700">
           <CountdownTimer />
         </div>
 
